@@ -1,0 +1,127 @@
+services:
+  xat:
+    image: matrixdotorg/synapse:v1.165.0
+    restart: unless-stopped
+    environment:
+      - SYNAPSE_SERVER_NAME=colla.lab
+      - SYNAPSE_REPORT_STATS=no
+    volumes:
+      - ./xat/data:/data
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -f /data/homeserver.yaml ]; then
+          python -m synapse.app.homeserver --server-name colla.lab --config-path /data/homeserver.yaml --generate-config --report-stats=no
+          sed -i 's/enable_registration: true/enable_registration: false/g' /data/homeserver.yaml
+        fi
+        python -m synapse.app.homeserver --config-path /data/homeserver.yaml
+    ports:
+      - "8008:8008"
+    networks:
+      xarxa_colla:
+        ipv4_address: 172.30.0.10
+
+  element:
+    image: vectorim/element-web:v1.12.35
+    restart: unless-stopped
+    volumes:
+      - ./element/config.json:/app/config.json:ro
+      - ./element/config.json:/app/config.localhost.json:ro
+    ports:
+      - "8080:80"
+    networks:
+      xarxa_colla:
+        ipv4_address: 172.30.0.11
+
+  terminal:
+    image: matrixcommander/matrix-commander:8.0.6
+    restart: unless-stopped
+    depends_on:
+      - xat
+    volumes:
+      - ./scripts/init_matrix.sh:/init_matrix.sh:ro
+      - ./terminal/store:/data
+    entrypoint: ["/bin/sh", "/init_matrix.sh"]
+    networks:
+      xarxa_colla:
+        ipv4_address: 172.30.0.12
+
+  ia:
+    image: ghcr.io/anomalyco/opencode:2.3.2
+    restart: unless-stopped
+    environment:
+      - OPENCODE_SERVER_PASSWORD=Servidor47
+    volumes:
+      - ./README.md:/workspace/README.md:ro
+      - ./openspec:/workspace/openspec:ro
+      - ./opencode.json:/workspace/opencode.json:ro
+    working_dir: /workspace
+    command: ["serve", "--hostname", "0.0.0.0", "--port", "4096"]
+    networks:
+      xarxa_colla:
+        ipv4_address: 172.30.0.13
+
+  bot:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    depends_on:
+      - xat
+      - ia
+      - terminal
+    volumes:
+      - ./bot/bot.py:/app/bot.py:ro
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir matrix-nio aiohttp && python /app/bot.py"
+    networks:
+      xarxa_colla:
+        ipv4_address: 172.30.0.14
+
+  radio:
+    image: libretime/icecast:2.5.0
+    restart: unless-stopped
+    environment:
+      - ICECAST_SOURCE_PASSWORD=Emissio58
+      - ICECAST_ADMIN_PASSWORD=Antena73
+      - ICECAST_PASSWORD=Emissio58
+      - ICECAST_RELAY_PASSWORD=Emissio58
+    ports:
+      - "8000:8000"
+    networks:
+      xarxa_colla:
+        ipv4_address: 172.30.0.40
+
+  emissora:
+    image: linuxserver/ffmpeg:9.0.2
+    restart: unless-stopped
+    depends_on:
+      - radio
+    volumes:
+      - ./mitjans/emissora-musica.wav:/musica.wav:ro
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        sleep 5
+        ffmpeg -re -stream_loop -1 -i /musica.wav -c:a libmp3lame -b:a 128k -content_type audio/mpeg -f mp3 icecast://source:Emissio58@172.30.0.40:8000/directe
+    networks:
+      xarxa_colla:
+        ipv4_address: 172.30.0.41
+
+  web:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    volumes:
+      - ./web/html:/usr/share/nginx/html:ro
+      - ./web/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8081:80"
+    networks:
+      xarxa_colla:
+        ipv4_address: 172.30.0.50
+
+networks:
+  xarxa_colla:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
