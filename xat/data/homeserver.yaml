@@ -1,9 +1,18 @@
+# Configuration file for Synapse.
+#
+# This is a YAML file: see [1] for a quick introduction. Note in particular
+# that *indentation is important*: all the elements of a list or dictionary
+# should have the same indentation.
+#
+# [1] https://docs.ansible.com/ansible/latest/reference_appendices/YAMLSyntax.html
+#
+# For more information on how to configure Synapse, including a complete accounting of
+# each option, go to docs/usage/configuration/config_documentation.md or
+# https://element-hq.github.io/synapse/latest/usage/configuration/config_documentation.html
 server_name: "colla.lab"
-pid_file: /homeserver.pid
+pid_file: /data/homeserver.pid
 listeners:
-  - bind_addresses:
-    - 0.0.0.0
-    port: 8008
+  - port: 8008
     resources:
     - compress: false
       names:
@@ -15,18 +24,16 @@ listeners:
 database:
   name: sqlite3
   args:
-    database: /homeserver.db
+    database: /data/homeserver.db
 log_config: "/data/colla.lab.log.config"
-media_store_path: /media_store
-registration_shared_secret: "-faXDq=Uz@1^EasU_gVuMkYQ6N203#oxbeQFPAzvHb2Ed6gNO0"
+media_store_path: /data/media_store
+registration_shared_secret: "q~dEw*u&KP*ZZ_#1gM9#nRx11OVbZG7b_=y7brG6cE-#2I7maN"
 report_stats: false
-macaroon_secret_key: "TtIWe0YLZbq,OA,gBztxKwXSnVSyZr9F*Ouz@0VGR41R;09pN-"
-form_secret: "*Gq3fXgSj+IFXFVbRv4_ow8iJ2:@.LskH9SpD^##*-k;+,jXJK"
+macaroon_secret_key: "-TftX.KO^AlIMP_QNJg*B.UmJ:TA_HM9V*cSO8EsaRJQC2P4@Q"
+form_secret: "X;wd#+1aUU&sU=3oGxivSrOmE~gWGGWraVr.ZrBY3_ZfdZjJb0"
 signing_key_path: "/data/colla.lab.signing.key"
 trusted_key_servers:
   - server_name: "matrix.org"
 
 
 # vim:ft=yaml
-enable_registration: false
-suppress_key_server_warning: true

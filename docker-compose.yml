@@ -11,10 +11,10 @@ services:
     command:
       - |
         if [ ! -f /data/homeserver.yaml ]; then
-          python -m synapse.app.homeserver --server-name colla.lab --config-path /data/homeserver.yaml --generate-config --report-stats=no
+          python /start.py generate
           sed -i 's/enable_registration: true/enable_registration: false/g' /data/homeserver.yaml
         fi
-        python -m synapse.app.homeserver --config-path /data/homeserver.yaml
+        python /start.py
     ports:
       - "8008:8008"
     networks:
@@ -40,6 +40,7 @@ services:
       - xat
     volumes:
       - ./scripts/init_matrix.sh:/init_matrix.sh:ro
+      - ./xat/data:/xat_data:ro
       - ./terminal/store:/data
     entrypoint: ["/bin/sh", "/init_matrix.sh"]
     networks:
