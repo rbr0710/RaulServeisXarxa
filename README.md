@@ -1,6 +1,6 @@
 # RaulServeisXarxa
 
-# 1. Missatgeria instantània i Conserge d'IA (problemes d'accés)
+# 1. Missatgeria instantània i Conserge d'IA (feta tard)
 
 - **Servidor Matrix (`xat` - `172.30.0.10:8008`)**
 - **Client web (`element` - `172.30.0.11`, port `8080`)**
@@ -13,7 +13,7 @@
 - **`#delegats`:** Sala privada accessible únicament mitjançant invitació.
 - **`#conserge`:** Sala pública d'atenció on el bot respon dubtes sobre la plataforma.
 
-No vaig poder accedir-hi perquè em bloquejava la connexió.
+Ha funcionat al final pero em va costar de trobar el problema.
 
 # 2. Comprovació de seguretat a l'administració d'Icecast amb contrasenya incorrecta
 $ curl.exe -I -u admin:contrasenya_falsa http://localhost:8000/admin/stats.xml
