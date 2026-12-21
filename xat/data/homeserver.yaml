@@ -1,0 +1,32 @@
+server_name: "colla.lab"
+pid_file: /homeserver.pid
+listeners:
+  - bind_addresses:
+    - 0.0.0.0
+    port: 8008
+    resources:
+    - compress: false
+      names:
+      - client
+      - federation
+    tls: false
+    type: http
+    x_forwarded: true
+database:
+  name: sqlite3
+  args:
+    database: /homeserver.db
+log_config: "/data/colla.lab.log.config"
+media_store_path: /media_store
+registration_shared_secret: "-faXDq=Uz@1^EasU_gVuMkYQ6N203#oxbeQFPAzvHb2Ed6gNO0"
+report_stats: false
+macaroon_secret_key: "TtIWe0YLZbq,OA,gBztxKwXSnVSyZr9F*Ouz@0VGR41R;09pN-"
+form_secret: "*Gq3fXgSj+IFXFVbRv4_ow8iJ2:@.LskH9SpD^##*-k;+,jXJK"
+signing_key_path: "/data/colla.lab.signing.key"
+trusted_key_servers:
+  - server_name: "matrix.org"
+
+
+# vim:ft=yaml
+enable_registration: false
+suppress_key_server_warning: true

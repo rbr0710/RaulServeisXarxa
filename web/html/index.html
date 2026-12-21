@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <title>Plataforma Multimèdia - colla.lab</title>
+</head>
+<body>
+  <h1>Plataforma Multimèdia de la Colla</h1>
+  <section>
+    <h2>Ràdio en directe</h2>
+    <audio controls preload="none">
+      <source src="http://localhost:8000/directe" type="audio/mpeg">
+    </audio>
+  </section>
+  <section>
+    <h2>Podcast i Vídeos</h2>
+    <ul>
+      <li><a href="/podcast.xml">Canal RSS del Podcast (Àudio MP3)</a></li>
+      <li><a href="/videos.xml">Canal RSS de Vídeos (MP4)</a></li>
+    </ul>
+    <video controls width="640" preload="metadata">
+      <source src="/mitjans/video1.mp4" type="video/mp4">
+    </video>
+  </section>
+</body>
+</html>

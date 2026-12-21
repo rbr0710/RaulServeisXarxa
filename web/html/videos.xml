@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Vídeos del Club Muntanyenc - colla.lab</title>
+    <link>http://localhost:8081</link>
+    <description>Canal de vídeo en format MP4 (H.264/AAC 720p).</description>
+    <language>ca</language>
+    <item>
+      <title>Vídeo 1: Ressenya del Club Muntanyenc</title>
+      <description>Vídeo informatiu en alta definició 1280x720.</description>
+      <enclosure url="http://localhost:8081/mitjans/video1.mp4" length="1048576" type="video/mp4" />
+    </item>
+  </channel>
+</rss>

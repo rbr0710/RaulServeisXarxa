@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Podcast del Club Muntanyenc - colla.lab</title>
+    <link>http://localhost:8081</link>
+    <description>Episodis d'àudio sobre excursions i muntanya.</description>
+    <language>ca</language>
+    <item>
+      <title>Episodi 1: Sortida al Pedraforca</title>
+      <description>Parlem de la sortida del Pedraforca, de l'equip que cal portar i de l'horari.</description>
+      <enclosure url="http://localhost:8081/mitjans/episodi1.mp3" length="192000" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>Episodi 2: Preparació de la motxilla</title>
+      <description>Com es prepara una motxilla per a una excursió d'un dia.</description>
+      <enclosure url="http://localhost:8081/mitjans/episodi2.mp3" length="192000" type="audio/mpeg" />
+    </item>
+  </channel>
+</rss>
