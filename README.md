@@ -13,7 +13,7 @@
 - **`#delegats`:** Sala privada accessible únicament mitjançant invitació.
 - **`#conserge`:** Sala pública d'atenció on el bot respon dubtes sobre la plataforma.
 
-Ha funcionat al final pero em va costar de trobar el problema.
+Ha funcionat al final pero no vaig tenir temps suficient de comprovar per que DockerRates em donava 0,91.
 
 # 2. Comprovació de seguretat a l'administració d'Icecast amb contrasenya incorrecta
 $ curl.exe -I -u admin:contrasenya_falsa http://localhost:8000/admin/stats.xml
